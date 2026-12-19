@@ -23,6 +23,9 @@ export const PROJECTS = [
     title: 'DiagnoSecure+',
     category: 'Healthcare LIMS',
     liveUrl: 'https://www.sgdiagnosticslab.online/',
+    image: '/projects/diagnosecure.jpg',
+    imageAlt: 'DiagnoSecure+ laboratory services web platform landing page',
+    domainLabel: 'sgdiagnosticslab.online',
     summary:
       'Laboratory information management system unifying appointment scheduling, payment processing, automated diagnostic workflows, and secure staff and patient authentication.',
     stack: ['React', 'Next.js', 'TypeScript', 'Supabase'],
@@ -60,6 +63,9 @@ export const PROJECTS = [
     title: 'UMatter',
     category: 'Mental Health + Gemini AI',
     liveUrl: 'https://guidanceappointmentproject.onrender.com/',
+    image: '/projects/umatter.jpg',
+    imageAlt: 'UMatter University of Makati mental health platform landing page',
+    domainLabel: 'guidanceappointmentproject.onrender.com',
     summary:
       'Full-stack mental health support platform featuring structured role-based routing (students, counselors, admins), custom email verification, transactional scheduling, daily mood tracking, and a Gemini 1.5 Flash conversational chatbot.',
     stack: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS', 'JavaScript', 'Gemini API'],
@@ -101,6 +107,9 @@ export const PROJECTS = [
     title: 'Makati Heritage Portal',
     category: 'Cultural Web Archive',
     liveUrl: 'https://makatiheritagewebportal.vercel.app/',
+    image: '/projects/makati-heritage.jpg',
+    imageAlt: 'Makati Heritage Portal cultural web archive hero page',
+    domainLabel: 'makatiheritagewebportal.vercel.app',
     summary:
       'Responsive cultural archive cataloging historical sites and heritage records across all 23 barangays in Makati City, engineered with fluid layouts and structured Git feature-branch workflows.',
     stack: ['JavaScript', 'HTML5', 'CSS3', 'Responsive Design', 'Git'],

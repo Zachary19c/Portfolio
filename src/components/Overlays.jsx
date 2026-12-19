@@ -110,9 +110,15 @@ export function CaseStudyModal({ project, onClose }) {
         <h3 id="case-modal-title" className="project-name" style={{ marginBottom: 4 }}>
           {project.title}
         </h3>
-        <p className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '0 0 20px' }}>
+        <p className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '0 0 16px' }}>
           {project.role} · {project.period}
         </p>
+
+        {project.image && (
+          <div className="modal-shot-wrap">
+            <img src={project.image} alt={project.imageAlt} className="modal-shot" />
+          </div>
+        )}
 
         <ul className="modal-bullets">
           {project.bullets.map((b) => (

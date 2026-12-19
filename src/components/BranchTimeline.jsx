@@ -1,7 +1,28 @@
 import { useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 
+function ProjectShot({ project }) {
+  return (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="preview-shot-link"
+      aria-label={`Open ${project.title} live website`}
+    >
+      <img
+        src={project.image}
+        alt={project.imageAlt}
+        className="preview-shot"
+        loading="lazy"
+      />
+      <span className="preview-shot-badge mono">OPEN LIVE SITE ↗</span>
+    </a>
+  );
+}
+
 function DiagnoPreview({ project }) {
+  const [view, setView] = useState('shot');
   const [filter, setFilter] = useState('all');
   const rows =
     filter === 'all'
@@ -11,98 +32,160 @@ function DiagnoPreview({ project }) {
   return (
     <div className="preview-window" data-parallax="14">
       <div className="preview-bar mono">
-        <span>WORKFLOW // LIMS</span>
+        <span className="preview-url">{project.domainLabel}</span>
         <div className="preview-tabs">
-          {[
-            { id: 'all', label: 'ALL' },
-            { id: 'paid', label: 'PAID' },
-            { id: 'lab', label: 'IN LAB' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id)}
-              className={`preview-tab mono ${filter === tab.id ? 'is-active' : ''}`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          <button
+            type="button"
+            onClick={() => setView('shot')}
+            className={`preview-tab mono ${view === 'shot' ? 'is-active' : ''}`}
+          >
+            PREVIEW
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('spec')}
+            className={`preview-tab mono ${view === 'spec' ? 'is-active' : ''}`}
+          >
+            WORKFLOW
+          </button>
         </div>
       </div>
 
-      <div className="preview-body">
-        {rows.map((item) => (
-          <div key={item.title} className="preview-row">
-            <div>
-              <div style={{ fontWeight: 600 }}>{item.title}</div>
-              <div className="preview-row-sub mono">{item.meta}</div>
-            </div>
-            <span
-              className={`status-badge mono ${
-                item.status === 'paid' ? 'status-badge--ok' : 'status-badge--accent'
-              }`}
-            >
-              {item.badge}
-            </span>
+      {view === 'shot' ? (
+        <ProjectShot project={project} />
+      ) : (
+        <div className="preview-body">
+          <div className="preview-subtabs">
+            {[
+              { id: 'all', label: 'ALL' },
+              { id: 'paid', label: 'PAID' },
+              { id: 'lab', label: 'IN LAB' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`preview-tab mono ${filter === tab.id ? 'is-active' : ''}`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+          {rows.map((item) => (
+            <div key={item.title} className="preview-row">
+              <div>
+                <div style={{ fontWeight: 600 }}>{item.title}</div>
+                <div className="preview-row-sub mono">{item.meta}</div>
+              </div>
+              <span
+                className={`status-badge mono ${
+                  item.status === 'paid' ? 'status-badge--ok' : 'status-badge--accent'
+                }`}
+              >
+                {item.badge}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 function UMatterPreview({ project }) {
+  const [view, setView] = useState('shot');
   const [role, setRole] = useState('student');
   const scope = project.rbacScopes[role];
 
   return (
     <div className="preview-window" data-parallax="16">
       <div className="preview-bar mono">
-        <span>RBAC ROUTER // GEMINI 1.5</span>
+        <span className="preview-url">{project.domainLabel}</span>
         <div className="preview-tabs">
-          {['student', 'counselor', 'admin'].map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setRole(key)}
-              className={`preview-tab mono ${role === key ? 'is-active' : ''}`}
-            >
-              {key.slice(0, 3).toUpperCase()}
-            </button>
-          ))}
+          <button
+            type="button"
+            onClick={() => setView('shot')}
+            className={`preview-tab mono ${view === 'shot' ? 'is-active' : ''}`}
+          >
+            PREVIEW
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('spec')}
+            className={`preview-tab mono ${view === 'spec' ? 'is-active' : ''}`}
+          >
+            RBAC
+          </button>
         </div>
       </div>
 
-      <div className="preview-body">
-        <div className="preview-row">
-          <div style={{ fontWeight: 600 }}>{scope.headline}</div>
-          <span className="status-badge status-badge--accent mono">{scope.tag}</span>
+      {view === 'shot' ? (
+        <ProjectShot project={project} />
+      ) : (
+        <div className="preview-body">
+          <div className="preview-subtabs">
+            {['student', 'counselor', 'admin'].map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setRole(key)}
+                className={`preview-tab mono ${role === key ? 'is-active' : ''}`}
+              >
+                {key.slice(0, 3).toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <div className="preview-row">
+            <div style={{ fontWeight: 600 }}>{scope.headline}</div>
+            <span className="status-badge status-badge--accent mono">{scope.tag}</span>
+          </div>
+          <div className="preview-note">{scope.detail}</div>
         </div>
-        <div className="preview-note">{scope.detail}</div>
-      </div>
+      )}
     </div>
   );
 }
 
 function MakatiPreview({ project }) {
+  const [view, setView] = useState('shot');
+
   return (
     <div className="preview-window" data-parallax="14">
       <div className="preview-bar mono">
-        <span>HERITAGE ARCHIVE // MAKATI</span>
-        <span style={{ color: 'var(--accent)', fontWeight: 600 }}>23 BARANGAYS</span>
-      </div>
-
-      <div className="preview-body">
-        <div className="heritage-mini-grid">
-          {project.barangays.map((b) => (
-            <div key={b.name} className="heritage-tile">
-              <div className="heritage-tile-label mono">{b.name}</div>
-              <div style={{ fontWeight: 600 }}>{b.landmark}</div>
-              <div className="preview-row-sub mono">{b.era}</div>
-            </div>
-          ))}
+        <span className="preview-url">{project.domainLabel}</span>
+        <div className="preview-tabs">
+          <button
+            type="button"
+            onClick={() => setView('shot')}
+            className={`preview-tab mono ${view === 'shot' ? 'is-active' : ''}`}
+          >
+            PREVIEW
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('spec')}
+            className={`preview-tab mono ${view === 'spec' ? 'is-active' : ''}`}
+          >
+            ARCHIVE
+          </button>
         </div>
       </div>
+
+      {view === 'shot' ? (
+        <ProjectShot project={project} />
+      ) : (
+        <div className="preview-body">
+          <div className="heritage-mini-grid">
+            {project.barangays.map((b) => (
+              <div key={b.name} className="heritage-tile">
+                <div className="heritage-tile-label mono">{b.name}</div>
+                <div style={{ fontWeight: 600 }}>{b.landmark}</div>
+                <div className="preview-row-sub mono">{b.era}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -117,7 +200,7 @@ export default function BranchTimeline({ timelineRef, fillRef, onInspect }) {
             <h2 className="section-title">Three shipped web systems.</h2>
           </div>
           <p className="section-lead">
-            Scroll down each timeline branch to explore live workflows, role-based routing, and production demos.
+            Scroll down each timeline branch to explore live interfaces, role-based routing, and production demos.
           </p>
         </div>
 

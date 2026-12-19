@@ -393,7 +393,6 @@ export default function TemPadDeck({
 
             <div className="telemetry-right">
               <span className="telemetry-owner mono">{PROFILE.name.toUpperCase()}</span>
-              <span className="kzc-stamp mono">{PROFILE.monogram}</span>
             </div>
           </div>
         </div>

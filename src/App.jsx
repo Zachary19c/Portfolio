@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { EDUCATION, PROFILE, RIBBON_ITEMS } from './data/portfolioData';
 import LoadingScreen from './components/LoadingScreen';
 import TemPadDeck from './components/TemPadDeck';
@@ -307,6 +308,7 @@ export default function App() {
         {toastMsg}
       </div>
       </div>
+      <Analytics />
     </>
   );
 }

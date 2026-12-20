@@ -475,6 +475,93 @@ input:focus-visible {
   transform: scale(1.06);
 }
 
+/* Photo-to-Wireframe Hover Morph for KUZNETS // BIO */
+.tp-avatar-morph {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tp-avatar-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1.5px solid var(--accent-line);
+  opacity: 1;
+  filter: saturate(0.95) contrast(1.02);
+  transition:
+    opacity 360ms var(--ease-out),
+    filter 360ms ease,
+    border-color 280ms ease;
+}
+
+.tp-avatar-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 340ms var(--ease-out);
+}
+
+.tp-avatar-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.tp-module:hover .tp-avatar-photo,
+.tp-module:focus-visible .tp-avatar-photo {
+  opacity: 0;
+  filter: saturate(0.15) contrast(1.3);
+  border-color: transparent;
+}
+
+.tp-module:hover .tp-avatar-wire,
+.tp-module:focus-visible .tp-avatar-wire {
+  opacity: 1;
+}
+
+.tp-module:hover .tp-avatar-scan,
+.tp-module:focus-visible .tp-avatar-scan {
+  animation: avatarScanSweep 480ms var(--ease-out) forwards;
+}
+
+@keyframes avatarScanSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(0%);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(72px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-module:hover .tp-avatar-scan,
+  .tp-module:focus-visible .tp-avatar-scan {
+    animation: none;
+  }
+}
+
 .tp-module-title {
   font-size: 12.5px;
   font-weight: 700;
